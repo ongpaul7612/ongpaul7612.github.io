@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>특례입시 등 한국대학 입시 컨설팅 전문가</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+        --accent: #264796;
+        --accent-light: #e8efff;
+        --accent-red: #e64040;
+        --accent-yellow: #ffc94d;
+        --text: #222;
+        --muted: #555;
+        --bg: #f5f7fb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .hero {
+        position: relative;
+        background:
+          linear-gradient(135deg, rgba(230, 64, 64, 0.75), rgba(38, 71, 150, 0.92)),
+          linear-gradient(200deg, rgba(255, 201, 77, 0.65), rgba(11, 27, 61, 0.9)),
+          url("../옹글리쉬 컨설팅 웹/옹글리쉬 옹일환 원장.jpg") center / cover no-repeat;
+        color: #fff;
+        padding: 72px 20px 96px;
+        text-align: center;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55));
+        z-index: 0;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        max-width: 980px;
+        margin: 0 auto;
+        display: grid;
+        gap: 32px;
+        align-items: center;
+        justify-items: center;
+      }
+
+      .hero h1 {
+        margin: 0 0 16px;
+        font-size: clamp(2rem, 6vw, 3.5rem);
+        font-weight: 700;
+        line-height: 1.15;
+      }
+
+      .hero-sub {
+        display: block;
+        font-weight: 600;
+        font-size: clamp(1.6rem, 5vw, 2.6rem);
+      }
+
+      .profile-card {
+        position: relative;
+        width: clamp(180px, 32vw, 260px);
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 26px 45px rgba(0, 0, 0, 0.28);
+        border: 3px solid rgba(255, 255, 255, 0.6);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.1));
+        backdrop-filter: blur(6px);
+      }
+
+      .profile-card img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .hero p {
+        margin: 0;
+        font-size: clamp(1rem, 3vw, 1.25rem);
+        line-height: 1.6;
+        color: rgba(255, 255, 255, 0.85);
+      }
+
+      main {
+        max-width: 980px;
+        margin: -18px auto 0;
+        padding: 0 24px 96px;
+      }
+
+      section {
+        background: #fff;
+        border-radius: 18px;
+        box-shadow: 0 18px 45px rgba(12, 32, 76, 0.08);
+        padding: 32px 36px;
+        margin-bottom: 28px;
+      }
+
+      section h2 {
+        margin: 0 0 20px;
+        font-size: 1.6rem;
+        color: var(--accent);
+        position: relative;
+        display: inline-block;
+        padding-left: 28px;
+      }
+
+      section h2::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 14px;
+        height: 14px;
+        border-radius: 4px;
+        background: linear-gradient(135deg, var(--accent-yellow), var(--accent-red));
+      }
+
+      .timeline {
+        display: grid;
+        gap: 16px;
+      }
+
+      .timeline-item {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 18px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, rgba(255, 201, 77, 0.18), rgba(230, 64, 64, 0.16));
+        border: 1px solid rgba(230, 64, 64, 0.15);
+        min-height: 112px;
+        justify-content: center;
+      }
+
+      .timeline-item strong {
+        font-size: 1.15rem;
+        line-height: 1.4;
+      }
+
+      .stats {
+        display: grid;
+        gap: 16px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+
+      .stat-card {
+        padding: 22px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid rgba(38, 71, 150, 0.1);
+        box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 16px 30px rgba(38, 71, 150, 0.08);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .stat-card strong {
+        display: block;
+        font-size: 1.2rem;
+        margin-bottom: 8px;
+        color: var(--accent);
+      }
+
+      .stat-card span {
+        display: block;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .stat-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(135deg, rgba(255, 201, 77, 0.16), rgba(230, 64, 64, 0.12));
+        mix-blend-mode: multiply;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .stat-card:hover::after {
+        opacity: 1;
+      }
+
+      footer {
+        text-align: center;
+        padding: 32px 20px 48px;
+        color: var(--muted);
+      }
+
+      .highlight {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, rgba(255, 201, 77, 0.85), rgba(230, 64, 64, 0.85));
+      .contact-grid {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+
+      .contact-card {
+        position: relative;
+        padding: 20px 22px;
+        border-radius: 16px;
+        background: #fff;
+        border: 1px solid rgba(38, 71, 150, 0.1);
+        box-shadow: 0 16px 30px rgba(38, 71, 150, 0.08);
+      }
+
+      .contact-card strong {
+        display: block;
+        font-size: 1.1rem;
+        margin-bottom: 6px;
+        color: var(--accent);
+      }
+
+      .contact-card span,
+      .contact-card a {
+        color: var(--muted);
+        line-height: 1.5;
+        text-decoration: none;
+        word-break: break-word;
+      }
+
+      .contact-card a:hover {
+        color: var(--accent-red);
+      }
+
+        padding: 10px 16px;
+        border-radius: 999px;
+        font-weight: 500;
+        margin-bottom: 18px;
+        color: #1b1b1b;
+        box-shadow: 0 10px 18px rgba(0, 0, 0, 0.18);
+      }
+
+      @media (min-width: 720px) {
+        .hero-content {
+          grid-template-columns: clamp(180px, 26vw, 280px) minmax(0, 1fr);
+          justify-items: start;
+          text-align: left;
+        }
+
+        .stats {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .contact-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 479px) {
+        section {
+          padding: 28px 24px;
+        }
+
+        .stat-card {
+          padding: 18px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="hero-content">
+        <figure class="profile-card">
+          <img src="../옹글리쉬 컨설팅 웹/옹글리쉬 옹일환 원장.jpg" alt="옹글리쉬 옹일환 원장" />
+        </figure>
+        <div>
+          <span class="highlight">옹글리쉬 옹일환 원장</span>
+          <h1>
+            특례입시 및 한국대학
+            <span class="hero-sub">입시 컨설팅 전문가</span>
+          </h1>
+          <p>
+            특례입시 등 한국대학 입시 컨설팅 전문가로서 전세계 40여개국의 학생 및 학부모와 함께하며, 서울대·연세대·고려대·카이스트 등 국내 최상위권 대학
+            합격생을 다수 배출한 옹일환 원장을 소개합니다.
+          </p>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section>
+        <h2>학력</h2>
+        <div class="timeline">
+          <div class="timeline-item" data-year="학력">
+            <strong>한국외국어대학교(서울) 영어과 졸업</strong>
+            <span>탄탄한 언어 전문성을 바탕으로 학생들의 진로를 함께 설계합니다.</span>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>경력</h2>
+        <div class="timeline">
+          <div class="timeline-item" data-year="2009">
+            <strong>2009년 2월~ 특례영어 및 TOEFL, TOEIC 전문 강사</strong>
+          </div>
+          <div class="timeline-item" data-year="2010-2018">
+            <strong>2010~2018년 중국청도 특례입시 종합학원 W Academy 원장</strong>
+          </div>
+          <div class="timeline-item" data-year="2014-2017">
+            <strong>2014~2017 고3 Final 대치동 입시캠프 진행</strong>
+          </div>
+          <div class="timeline-item" data-year="2018-현재">
+            <strong>2018년 10월~ 베트남 호찌민 옹글리쉬 원장</strong>
+          </div>
+          <div class="timeline-item" data-year="2019-현재">
+            <strong>2019년 6월~ 특례입시 정보 전문 유튜브 채널 옹글리쉬 운영</strong>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>성과</h2>
+        <div class="stats">
+          <article class="stat-card" data-stat="상담">
+            <strong>전세계 500명 이상 학생 및 학부모 입시 상담</strong>
+            <span>40여 개국의 학생과 함께하며 다양한 입시 환경을 이해하고 맞춤형 전략을 제시합니다.</span>
+          </article>
+          <article class="stat-card" data-stat="설명회">
+            <strong>특례입시설명회 50차례 이상 강연</strong>
+            <span>누적 설명회를 통해 최신 입시 동향과 준비 전략을 체계적으로 공유했습니다.</span>
+          </article>
+          <article class="stat-card" data-stat="합격생">
+            <strong>서울대·연세대·고려대·카이스트 합격생 200명 이상 배출</strong>
+            <span>최상위권 대학 합격을 이끈 확실한 노하우를 보유하고 있습니다.</span>
+          </article>
+          <article class="stat-card" data-stat="주요대학">
+            <strong>경희대·외대 등 주요 7개 대학 합격생 400명 이상 배출</strong>
+            <span>주요 대학 합격 사례를 기반으로 폭넓은 입시 전략을 제시합니다.</span>
+          </article>
+        </div>
+      </section>
+      <section>
+        <h2>전문 분야</h2>
+        <div class="timeline">
+          <div class="timeline-item" data-speciality="consulting">
+            <strong>특례입시 등 한국대학 입시 컨설팅 전문가</strong>
+            <span>학생의 현재 위치와 목표 대학을 잇는 맞춤형 로드맵을 설계합니다.</span>
+          </div>
+        </div>
+      </section>
+      <section>
+        <h2>연락처</h2>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <strong>카카오톡 &amp; 위챗</strong>
+            <span>ongpaul</span>
+          </div>
+          <div class="contact-card">
+            <strong>이메일</strong>
+            <a href="mailto:ongpaul@hanmail.net">ongpaul@hanmail.net</a>
+          </div>
+          <div class="contact-card">
+            <strong>모바일</strong>
+            <span>(+82) 010 9305 5260</span>
+          </div>
+          <div class="contact-card">
+            <strong>유튜브</strong>
+            <a href="https://www.youtube.com/@onglish" target="_blank" rel="noopener noreferrer">https://www.youtube.com/@onglish</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      © <span id="current-year"></span> 옹글리쉬 옹일환 원장
+    </footer>
+    <script>
+      const highlight = document.querySelector(".highlight");
+      const phrases = ["특례입시 전문가", "옹글리쉬 옹일환 원장"];
+      let phraseIndex = 0;
+
+      function updateHighlight() {
+        phraseIndex = (phraseIndex + 1) % phrases.length;
+        highlight.classList.add("fade");
+        setTimeout(() => {
+          highlight.textContent = phrases[phraseIndex];
+          highlight.classList.remove("fade");
+        }, 180);
+      }
+
+      setInterval(updateHighlight, 2800);
+
+      document.getElementById("current-year").textContent = new Date().getFullYear();
+    </script>
+    <style>
+      .highlight {
+        transition: opacity 0.18s ease;
+      }
+
+      .highlight.fade {
+        opacity: 0;
+      }
+    </style>
+  </body>
+</html>
+
